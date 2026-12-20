@@ -1,0 +1,10 @@
+# Resultados de compilar
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+build/
+
+# Configuración local del editor
+.vscode/
