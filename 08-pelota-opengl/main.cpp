@@ -1,8 +1,18 @@
 #include <GLFW/glfw3.h> // Biblioteca GLFW: crea la ventana, lee teclado/ratón e incluye las funciones de OpenGL
 #include <iostream>     // Entrada y salida estándar: permite usar std::cout para escribir en la consola
 #include <cmath>
+#include <string>
 
 const float PI = 3.14159265f;
+const double g = 9.806;        // m/s^2
+const double e = 0.8;          // Coeficiente de restitución
+const double dt = 1.0 / 165.0; // s // Ya que mi monitor tiene 165 Hz
+
+struct Phball
+{
+    double cy; // m
+    double vy; // m/s
+};
 
 void drawcircle(float cx, float cy, float r, int n, float a, float b, float c) // Establezco la función para dibujar círculos
 {
@@ -20,11 +30,15 @@ void drawcircle(float cx, float cy, float r, int n, float a, float b, float c) /
     }
 
     glEnd();
-
 }
 
-int main() // Punto de entrada: aquí empieza a ejecutarse el programa
+int main()
 {
+
+    Phball pb;
+    pb.cy = 10;
+    pb.vy = 0;
+
     if (!glfwInit()) // Inicializa GLFW; devuelve falso si falla, y entonces se entra en este bloque
     {
         std::cout << "No se pudo iniciar GLFW\n"; // Avisa del error en la consola
@@ -39,11 +53,16 @@ int main() // Punto de entrada: aquí empieza a ejecutarse el programa
     glOrtho(-8, 8, -1, 11, -1, 1); // Define el volumen de visualización : izquierda, derecha, abajo, arriba, cerca, lejos
 
     glfwSwapInterval(1); // Activa la sincronización vertical (VSync): un fotograma por refresco del monitor
+    int bounces = 0;
 
     while (!glfwWindowShouldClose(ventana)) // Bucle principal: se repite hasta que el usuario cierra la ventana
     {
+
+        std::string text = "Number of bounces: ";
+        text += std::to_string(bounces);
+        glfwSetWindowTitle(ventana, text.c_str());
+
         glClearColor(0.1f, 0.1f, 0.12f, 1.0f); // Elige el color de fondo (rojo, verde, azul, opacidad; de 0 a 1): gris oscuro
-        glClear(GL_COLOR_BUFFER_BIT);          // Borra el fotograma anterior pintando todo con ese color
 
         // Dibujo
         // Dibujo del piso
@@ -53,15 +72,36 @@ int main() // Punto de entrada: aquí empieza a ejecutarse el programa
         glVertex2f(8.0f, 0.0f);      // Segundo punto de la línea
         glEnd();                     // Termina de dibujar líneas
 
-        // Dibujo de la pelota
+        // Ecuaciones de caída libre
 
-        drawcircle(0.0f, 5.0f, 0.5f, 40, 1.0f, 0.5f, 0.0f);
-        drawcircle(4.0f, 2.0f, 1.0f, 40, 0.2f, 0.5f, 1.0f);
+        pb.vy -= g * dt;
+        pb.cy += pb.vy * dt;
+        if (pb.cy <= 0.5)
+        {
 
-        glfwSwapBuffers(ventana); // Muestra en pantalla el fotograma que se acaba de dibujar (doble búfer)
-        glfwPollEvents();         // Procesa los eventos pendientes: teclado, ratón, cerrar la ventana, etc.
+            pb.cy = 0.5;
+
+            pb.vy = -e * pb.vy;
+            // Rebote (si la pelota alcanza el suelo)
+            if (pb.vy >= 0.5)
+            {
+                bounces++;
+            }
+            else
+            {
+                pb.vy = 0;
+            }
+        }
+
+        // Después de las ecuaciones se dibuja el círculo
+        drawcircle(0.0f, pb.cy, 0.5f, 40, 1.0f, 0.5f, 0.0f);
+
+        glfwSwapBuffers(ventana);     // Muestra en pantalla el fotograma que se acaba de dibujar (doble búfer)
+        glClear(GL_COLOR_BUFFER_BIT); // Borra el fotograma anterior pintando todo con ese color
+        glfwPollEvents();             // Procesa los eventos pendientes: teclado, ratón, cerrar la ventana, etc.
     }
 
     glfwTerminate(); // Destruye la ventana y libera los recursos de GLFW
-    return 0;        // Termina el programa; 0 indica que todo salió bien
+
+    return 0; // Termina el programa; 0 indica que todo salió bien
 }
