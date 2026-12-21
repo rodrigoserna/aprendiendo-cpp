@@ -5,6 +5,9 @@
 *.pdb
 *.ilk
 build/
+out/
+vcpkg_installed/
 
 # Configuración local del editor
 .vscode/
+.vs/

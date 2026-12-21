@@ -1,0 +1,27 @@
+{
+  "version": 3,
+  "vendor": {
+    "comentarios": {
+      "nota": "JSON no admite comentarios; CMake ignora el contenido de 'vendor', así que aquí se explica cada línea.",
+      "version": "Versión del formato de este archivo (la 3 requiere CMake 3.21 o superior).",
+      "configurePresets": "Lista de configuraciones para preparar el proyecto (cmake --preset default).",
+      "configurePresets.name": "Nombre con el que se invoca la configuración.",
+      "configurePresets.generator": "Herramienta para la que CMake genera los archivos: Visual Studio 2026.",
+      "configurePresets.architecture": "Compila para 64 bits.",
+      "configurePresets.binaryDir": "Carpeta donde se guarda todo lo generado: build, dentro del proyecto.",
+      "configurePresets.cacheVariables": "Variables que se le pasan a CMake al configurar.",
+      "configurePresets.cacheVariables.CMAKE_TOOLCHAIN_FILE": "Conecta CMake con vcpkg para encontrar GLFW; usa la variable de entorno VCPKG_ROOT.",
+      "buildPresets": "Lista de configuraciones para compilar (cmake --build --preset default): usa la configuración 'default' en modo Debug, con información para depurar."
+    }
+  },
+  "configurePresets": [{
+    "name": "default",
+    "generator": "Visual Studio 18 2026",
+    "architecture": "x64",
+    "binaryDir": "${sourceDir}/build",
+    "cacheVariables": {
+      "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
+    }
+  }],
+  "buildPresets": [{ "name": "default", "configurePreset": "default", "configuration": "Debug" }]
+}

@@ -1,0 +1,9 @@
+{
+  "$comentario": "JSON no admite comentarios; vcpkg ignora los campos que empiezan con '$', así que se usan para explicar cada línea.",
+  "$comentario-name": "Nombre del proyecto.",
+  "name": "pelota",
+  "$comentario-version": "Versión del proyecto.",
+  "version": "0.1.0",
+  "$comentario-dependencies": "Bibliotecas que vcpkg descarga e instala automáticamente: glfw3 (ventanas y OpenGL).",
+  "dependencies": ["glfw3"]
+}
