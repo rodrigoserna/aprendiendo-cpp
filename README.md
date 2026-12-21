@@ -36,7 +36,39 @@ $$v \leftarrow v - g\,\Delta t, \qquad y \leftarrow y + v\,\Delta t$$
 - **Contador:** cada rebote suma uno, y el título de la ventana lo muestra con `std::string` y `std::to_string`.
 - **Reposo:** si la pelota sale del piso a menos de 0.5 m/s, un `else` pone v = 0. Sin eso, seguiría dando saltitos cada vez más chicos sin detenerse nunca. Ese `else` hace el papel de la fuerza normal del piso.
 
-### Mis notas, corregidas
+### Cálculos a mano
+
+![Cálculos de caída libre y de los primeros pasos de Euler](img/pelota-calculos.jpg)
+
+**Tiempo de caída** desde y = 10 m con v₀ = 0:
+
+$$t_{caída} = \sqrt{\frac{2h}{g}} = \sqrt{\frac{2(10\ \text{m})}{9.806\ \text{m/s}^2}} = 1.428\ \text{s}$$
+
+En el programa, la pelota toca el piso cuando su centro llega a y = 0.5 m, o sea, después de caer 9.5 m. Eso da t = 1.392 s, y la simulación tarda 230 fotogramas × 1/165 s = 1.394 s. Coincide.
+
+**Primeros dos pasos a mano**, con Δt = 0.01 s, a = −g y el eje y hacia arriba:
+
+| Paso | Velocidad | Posición |
+| --- | --- | --- |
+| 0 | v₀ = 0 | y₀ = 10 m |
+| 1 | v₁ = 0 − (9.806)(0.01) = −0.09806 m/s | y₁ = 10 + (−0.09806)(0.01) = 9.99902 m |
+| 2 | v₂ = −0.09806 − (9.806)(0.01) = −0.19612 m/s | y₂ = 9.99902 + (−0.19612)(0.01) = 9.99706 m |
+
+**Rebote:** cuando la pelota toca el piso (y ≤ 0.5 m), vₙ ← −e·vₙ, con e = 0.8.
+
+### Lo que corregí de mis cálculos
+
+| Escribí | Correcto | Por qué |
+| --- | --- | --- |
+| a = g = 9.806 m/s² | a = −g | Con el eje y hacia arriba, la gravedad resta velocidad; si sumara, la pelota subiría |
+| v₁ = 0.9806 m/s | v₁ = −0.09806 m/s | Me faltó un cero (9.806 × 0.01 = 0.09806); mi v₂ = 0.19612 ya usaba el valor correcto |
+| y₁ = y₀ + v₀Δt = 10 m | y₁ = y₀ + v₁Δt = 9.99902 m | En Euler semi-implícito la posición usa la velocidad nueva, como en mi fórmula yₙ₊₁ = yₙ + vₙ₊₁Δt |
+| y₂ = y₁ + Δt·v₁ | y₂ = y₁ + Δt·v₂ | El mismo error que en y₁ |
+| Rebote si yₙ = 0 m, con vy = −0.8 vy+1 | Rebote si yₙ ≤ 0.5 m, con vₙ ← −0.8 vₙ | La posición es la del centro y la pelota mide 0.5 m de radio; además, con pasos discretos casi nunca cae justo en el piso |
+
+En el código uso Δt = 1/165 s en lugar de 0.01 s; con ese paso, v₁ = −0.05943 m/s y y₁ = 9.99964 m.
+
+### Mis notas del círculo, corregidas
 
 Los recuadros negros con número marcan los errores ([notas originales](img/pelota-paint.png)).
 
