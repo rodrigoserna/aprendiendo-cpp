@@ -1,7 +1,7 @@
-// Las vigas estén en un std::vector<Viga> vigas (con #include <vector>). Agrega una tercera viga con push_back para comprobar que el ciclo la recorre sin que cambies nada más.
-// Un solo for recorra vigas[i] y, adentro, calcule Dy y Dperm, aplique el if e imprima. Solo un if/else, sin copias.
-// Imprime también el número de viga (ojo: i empieza en 0, y para humanos la primera es la "Viga 1").
-// Opcional: cambia cumple para que reciba una Viga, como pedía el reto original, y llame por dentro a deflexion y D_perm.
+// Put the beams in a std::vector<Viga> vigas (with #include <vector>). Add a third beam with push_back to check that the loop goes through it without changing anything else.
+// A single for loop goes through vigas[i] and, inside, computes Dy and Dperm, applies the if and prints. Only one if/else, no copies.
+// Also print the beam number (careful: i starts at 0, and for humans the first one is "Viga 1").
+// Optional: change cumple so it takes a Viga, as the original challenge asked, and calls deflexion and D_perm inside.
 
 #include <iostream>
 #include <cmath>

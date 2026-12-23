@@ -1,6 +1,6 @@
-// Objetivos: 1. deflexion(P, L, E, I): todo en kg y cm, devuelve cm.
-// 2. permisible(L): recibe L en cm y devuelve L/180.
-// 3. cumple(Dy, Dperm): devuelve bool.
+// Goals: 1. deflexion(P, L, E, I): everything in kg and cm, returns cm.
+// 2. permisible(L): takes L in cm and returns L/180.
+// 3. cumple(Dy, Dperm): returns bool.
 
 #include <iostream>
 #include <cmath>

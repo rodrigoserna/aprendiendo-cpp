@@ -1,4 +1,4 @@
-//Deflexión máxima de una viga empotrada en cantiliever (En este programa agregamos condiciones)
+//Maximum deflection of a fixed cantilever beam (in this program we add conditions)
 #include <iostream>
 #include <cmath>
 
@@ -22,7 +22,7 @@ std::cin >> I;
 
 double Dy = (-((P * 1000) * std::pow(L * 100 , 3)) / (3 * E * I));
 
-//La deflexión común permitida en voladizos es de Dy <= L / 180
+//The usual allowable deflection for cantilevers is Dy <= L / 180
 
 double Dperm = L / 180;
 

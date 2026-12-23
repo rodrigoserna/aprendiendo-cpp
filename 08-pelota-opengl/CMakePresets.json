@@ -1,17 +1,17 @@
 {
   "version": 3,
   "vendor": {
-    "comentarios": {
-      "nota": "JSON no admite comentarios; CMake ignora el contenido de 'vendor', así que aquí se explica cada línea.",
-      "version": "Versión del formato de este archivo (la 3 requiere CMake 3.21 o superior).",
-      "configurePresets": "Lista de configuraciones para preparar el proyecto (cmake --preset default).",
-      "configurePresets.name": "Nombre con el que se invoca la configuración.",
-      "configurePresets.generator": "Herramienta para la que CMake genera los archivos: Visual Studio 2026.",
-      "configurePresets.architecture": "Compila para 64 bits.",
-      "configurePresets.binaryDir": "Carpeta donde se guarda todo lo generado: build, dentro del proyecto.",
-      "configurePresets.cacheVariables": "Variables que se le pasan a CMake al configurar.",
-      "configurePresets.cacheVariables.CMAKE_TOOLCHAIN_FILE": "Conecta CMake con vcpkg para encontrar GLFW; usa la variable de entorno VCPKG_ROOT.",
-      "buildPresets": "Lista de configuraciones para compilar (cmake --build --preset default): usa la configuración 'default' en modo Debug, con información para depurar."
+    "comments": {
+      "note": "JSON doesn't allow comments; CMake ignores the contents of 'vendor', so each line is explained here.",
+      "version": "Version of this file format (3 requires CMake 3.21 or newer).",
+      "configurePresets": "List of configurations to set up the project (cmake --preset default).",
+      "configurePresets.name": "Name used to call the configuration.",
+      "configurePresets.generator": "Tool CMake generates files for: Visual Studio 2026.",
+      "configurePresets.architecture": "Build for 64 bits.",
+      "configurePresets.binaryDir": "Folder where everything generated goes: build, inside the project.",
+      "configurePresets.cacheVariables": "Variables passed to CMake when configuring.",
+      "configurePresets.cacheVariables.CMAKE_TOOLCHAIN_FILE": "Connects CMake with vcpkg to find GLFW; uses the VCPKG_ROOT environment variable.",
+      "buildPresets": "List of build configurations (cmake --build --preset default): uses the 'default' configuration in Debug mode, with debugging information."
     }
   },
   "configurePresets": [{

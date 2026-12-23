@@ -1,6 +1,6 @@
-// Define struct Viga y cambia tus funciones para que reciban una Viga: deflexion(Viga v), permisible(Viga v) y cumple(Viga v). Ojo: cumple puede llamar a las otras dos por dentro.
-// En main, crea dos vigas con distinta I (por ejemplo 10,000 y 200,000 cm⁴) y L = 700 cm, e imprime para cada una su deflexión y si cumple.
-// Extra, adelanto de física: define struct Nodo, crea uno con y = 10, vy = 0, y dentro de un for de 5 vueltas haz n.vy = n.vy - 9.81 * 0.1; y n.y = n.y + n.vy * 0.1;, imprimiendo n.y en cada vuelta. ¿Qué acabas de programar?
+// Define struct Viga and change your functions so they take a Viga: deflexion(Viga v), permisible(Viga v) and cumple(Viga v). Note: cumple can call the other two inside.
+// In main, create two beams with different I (for example 10,000 and 200,000 cm⁴) and L = 700 cm, and print each one's deflection and whether it passes.
+// Extra, physics preview: define struct Nodo, create one with y = 10, vy = 0, and inside a 5-pass for loop do n.vy = n.vy - 9.81 * 0.1; and n.y = n.y + n.vy * 0.1;, printing n.y on each pass. What did you just program?
 
 #include <iostream>
 #include <cmath>

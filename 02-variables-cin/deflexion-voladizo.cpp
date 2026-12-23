@@ -1,4 +1,4 @@
-//Deflexión máxima de una viga empotrada en cantiliever (En este programa ahora utilizaremos la función "std::cin")
+//Maximum deflection of a fixed cantilever beam (in this program we now use the "std::cin" function)
 #include <iostream>
 #include <cmath>
 

@@ -1,8 +1,8 @@
-// Objetivo:
-// 1. Escribe un programa nuevo: pide P, E e I una sola vez. Luego, con un for, recorre L = 1, 2, ..., 10 m
-// e imprime una línea por longitud, con su deflexión en cm.
-// 2. En cada vuelta, usa tu if para agregar al final "OK" o "NO" según L/180.
-// 3. Pregunta para pensar: ¿a partir de qué longitud deja de cumplir con I = 200,000 cm⁴? Que la tabla te lo diga.
+// Goal:
+// 1. Write a new program: ask for P, E and I only once. Then, with a for loop, go through L = 1, 2, ..., 10 m
+// and print one line per length, with its deflection in cm.
+// 2. On each pass, use your if to add "OK" or "NO" at the end, based on L/180.
+// 3. Question to think about: from what length does it stop passing with I = 200,000 cm⁴? Let the table tell you.
 
 #include <iostream>
 #include <cmath>

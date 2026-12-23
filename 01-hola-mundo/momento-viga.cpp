@@ -1,4 +1,4 @@
-// En este programa se calcula la deflexión máxima de una viga simplemente apoyada, es un programa básico.
+// This program computes the maximum deflection of a simply supported beam; it is a basic program.
 
 #include <iostream>
  int main () {

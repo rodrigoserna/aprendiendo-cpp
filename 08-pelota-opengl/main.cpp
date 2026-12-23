@@ -1,12 +1,12 @@
-#include <GLFW/glfw3.h> // Biblioteca GLFW: crea la ventana, lee teclado/ratón e incluye las funciones de OpenGL
-#include <iostream>     // Entrada y salida estándar: permite usar std::cout para escribir en la consola
+#include <GLFW/glfw3.h> // GLFW library: creates the window, reads keyboard/mouse and includes the OpenGL functions
+#include <iostream>     // Standard input/output: lets us use std::cout to write to the console
 #include <cmath>
 #include <string>
 
 const float PI = 3.14159265f;
 const double g = 9.806;        // m/s^2
-const double e = 0.8;          // Coeficiente de restitución
-const double dt = 1.0 / 165.0; // s // Ya que mi monitor tiene 165 Hz
+const double e = 0.8;          // Coefficient of restitution
+const double dt = 1.0 / 165.0; // s // Since my monitor runs at 165 Hz
 
 struct Phball
 {
@@ -14,11 +14,11 @@ struct Phball
     double vy; // m/s
 };
 
-void drawcircle(float cx, float cy, float r, int n, float a, float b, float c) // Establezco la función para dibujar círculos
+void drawcircle(float cx, float cy, float r, int n, float a, float b, float c) // Function to draw circles
 {
-    glBegin(GL_TRIANGLE_FAN); // Comienza a dibujar un polígono relleno (triángulo en este caso)
-    glColor3f(a, b, c);       // Color del círculo
-    glVertex2f(cx, cy);       // Centro del triángulo (la pelota)
+    glBegin(GL_TRIANGLE_FAN); // Starts drawing a filled polygon (triangles in this case)
+    glColor3f(a, b, c);       // Circle color
+    glVertex2f(cx, cy);       // Center of the triangle (the ball)
 
     for (int i = 0; i <= n; i++)
     {
@@ -39,40 +39,40 @@ int main()
     pb.cy = 10;
     pb.vy = 0;
 
-    if (!glfwInit()) // Inicializa GLFW; devuelve falso si falla, y entonces se entra en este bloque
+    if (!glfwInit()) // Initializes GLFW; returns false if it fails, and then we enter this block
     {
-        std::cout << "No se pudo iniciar GLFW\n"; // Avisa del error en la consola
-        return -1;                                // Termina el programa; un valor distinto de 0 indica error
+        std::cout << "No se pudo iniciar GLFW\n"; // Reports the error in the console
+        return -1;                                // Ends the program; a value other than 0 means an error
     }
 
-    // Crea la ventana: 800 px de ancho, 600 px de alto y título "Pelota".
-    // El primer nullptr = no usar pantalla completa; el segundo = no compartir recursos con otra ventana.
+    // Creates the window: 800 px wide, 600 px tall, titled "Pelota".
+    // The first nullptr = no fullscreen; the second = don't share resources with another window.
     GLFWwindow *ventana = glfwCreateWindow(800, 600, "Pelota", nullptr, nullptr);
-    glfwMakeContextCurrent(ventana); // Hace que las órdenes de OpenGL se apliquen a esta ventana
+    glfwMakeContextCurrent(ventana); // Makes OpenGL commands apply to this window
 
-    glOrtho(-8, 8, -1, 11, -1, 1); // Define el volumen de visualización : izquierda, derecha, abajo, arriba, cerca, lejos
+    glOrtho(-8, 8, -1, 11, -1, 1); // Sets the viewing volume: left, right, bottom, top, near, far
 
-    glfwSwapInterval(1); // Activa la sincronización vertical (VSync): un fotograma por refresco del monitor
+    glfwSwapInterval(1); // Turns on vertical sync (VSync): one frame per monitor refresh
     int bounces = 0;
 
-    while (!glfwWindowShouldClose(ventana)) // Bucle principal: se repite hasta que el usuario cierra la ventana
+    while (!glfwWindowShouldClose(ventana)) // Main loop: repeats until the user closes the window
     {
 
         std::string text = "Number of bounces: ";
         text += std::to_string(bounces);
         glfwSetWindowTitle(ventana, text.c_str());
 
-        glClearColor(0.1f, 0.1f, 0.12f, 1.0f); // Elige el color de fondo (rojo, verde, azul, opacidad; de 0 a 1): gris oscuro
+        glClearColor(0.1f, 0.1f, 0.12f, 1.0f); // Picks the background color (red, green, blue, opacity; from 0 to 1): dark gray
 
-        // Dibujo
-        // Dibujo del piso
-        glColor3f(1.0f, 0.0f, 0.0f); // Color rojo para el piso
-        glBegin(GL_LINES);           // Comienza a dibujar líneas
-        glVertex2f(-8.0f, 0.0f);     // Primer punto de la línea
-        glVertex2f(8.0f, 0.0f);      // Segundo punto de la línea
-        glEnd();                     // Termina de dibujar líneas
+        // Drawing
+        // Drawing the floor
+        glColor3f(1.0f, 0.0f, 0.0f); // Red color for the floor
+        glBegin(GL_LINES);           // Starts drawing lines
+        glVertex2f(-8.0f, 0.0f);     // First point of the line
+        glVertex2f(8.0f, 0.0f);      // Second point of the line
+        glEnd();                     // Stops drawing lines
 
-        // Ecuaciones de caída libre
+        // Free-fall equations
 
         pb.vy -= g * dt;
         pb.cy += pb.vy * dt;
@@ -82,7 +82,7 @@ int main()
             pb.cy = 0.5;
 
             pb.vy = -e * pb.vy;
-            // Rebote (si la pelota alcanza el suelo)
+            // Bounce (if the ball reaches the ground)
             if (pb.vy >= 0.5)
             {
                 bounces++;
@@ -93,15 +93,15 @@ int main()
             }
         }
 
-        // Después de las ecuaciones se dibuja el círculo
+        // After the equations, the circle is drawn
         drawcircle(0.0f, pb.cy, 0.5f, 40, 1.0f, 0.5f, 0.0f);
 
-        glfwSwapBuffers(ventana);     // Muestra en pantalla el fotograma que se acaba de dibujar (doble búfer)
-        glClear(GL_COLOR_BUFFER_BIT); // Borra el fotograma anterior pintando todo con ese color
-        glfwPollEvents();             // Procesa los eventos pendientes: teclado, ratón, cerrar la ventana, etc.
+        glfwSwapBuffers(ventana);     // Shows the frame just drawn on screen (double buffering)
+        glClear(GL_COLOR_BUFFER_BIT); // Clears the previous frame by painting everything with that color
+        glfwPollEvents();             // Processes pending events: keyboard, mouse, closing the window, etc.
     }
 
-    glfwTerminate(); // Destruye la ventana y libera los recursos de GLFW
+    glfwTerminate(); // Destroys the window and frees GLFW's resources
 
-    return 0; // Termina el programa; 0 indica que todo salió bien
+    return 0; // Ends the program; 0 means everything went well
 }
