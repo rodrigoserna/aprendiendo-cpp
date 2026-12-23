@@ -14,6 +14,7 @@ Mi bitácora para aprender C++ desde cero, camino a una simulación 2D de una "g
 | `06-struct` | Agrupar datos con `struct` | `comparar-dos-vigas.cpp`: compara dos vigas con distinta inercia |
 | `07-vector` | `std::vector`, `push_back` y recorrerlo con `for` | `lista-de-vigas.cpp`: revisa una lista de vigas con un solo ciclo |
 | `08-pelota-opengl` | Primera ventana con GLFW y OpenGL, `GL_TRIANGLE_FAN`, CMake y vcpkg, `std::string` y `std::to_string` | `main.cpp`: una pelota que cae con gravedad, rebota y se queda quieta en el piso |
+| `10-modos-3gdl` | Matrices `[3][3]`, funciones `void` que llenan un arreglo, método de bisección | `modos-de-vibrar.cpp`: frecuencias y modos de vibrar de un edificio de 3 pisos ([informe](10-modos-3gdl/README.md)) |
 
 ## Lección 8: una pelota que cae y rebota
 
@@ -84,7 +85,7 @@ Los recuadros negros con número marcan los errores ([notas originales](img/pelo
 
 ## Cómo compilar
 
-Lecciones 1 a 7, desde la carpeta de la lección, con g++ (MinGW):
+Lecciones 1 a 7 y 10, desde la carpeta de la lección, con g++ (MinGW):
 
 ```powershell
 g++ archivo.cpp -o programa
